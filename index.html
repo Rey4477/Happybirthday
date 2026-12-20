@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sebuah Hari Untuk Kamu ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}body{background:#100f1c;color:white;font-family:'DM Sans',sans-serif;overflow:hidden}
+#sky{position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,#403052 0%,transparent 45%),linear-gradient(160deg,#171323,#100f1c 70%);z-index:-2}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.4)}}
+.scene{position:absolute;inset:0;display:none;overflow-y:auto;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:65px 23px 55px}
+.scene.active{display:flex;animation:appear .8s ease}@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400}h1{font-size:clamp(38px,9vw,65px)}h2{font-size:clamp(29px,7vw,43px)}
+p{color:#cfc6d8;font-size:13px;line-height:2;margin-top:15px}.tag{color:#c5a8df;font-size:10px;letter-spacing:4px;margin-bottom:22px}
+.glow{color:#e7c9fa;text-shadow:0 0 25px #d5a4ff77}
+button{border:1px solid #bda0d5;background:#ffffff08;color:white;border-radius:35px;padding:13px 25px;font-size:11px;letter-spacing:1px;cursor:pointer;transition:.3s;margin:10px 5px}
+button:active{transform:scale(.94)}button:hover{background:#c9a9df;color:#171321}
+.big{font-size:75px;margin:25px;filter:drop-shadow(0 0 20px #d8b0ff66);animation:float 3s infinite ease-in-out}@keyframes float{50%{transform:translateY(-12px)}}
+.panel{width:100%;max-width:440px;background:#ffffff09;border:1px solid #ffffff20;border-radius:20px;padding:25px;backdrop-filter:blur(12px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px;width:100%;max-width:440px}
+.card{background:#ffffff0b;border:1px solid #ffffff20;border-radius:15px;padding:20px 5px;min-height:115px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;cursor:pointer;transition:.3s}
+.card:active{transform:scale(.93)}.card span{font-size:33px}.card small{font-size:10px;color:#d7c9e3}
+.line{width:55px;height:1px;background:#bfa0dc;margin:25px auto}.hidden{display:none!important}
+.bulbs{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin:30px 0}
+.bulb{width:47px;height:65px;border-radius:50% 50% 45% 45%;background:#3c3547;border:1px solid #78658b;cursor:pointer;transition:.5s;box-shadow:0 0 0 transparent}
+.bulb.on{background:#f6dca2;box-shadow:0 0 25px #f6dca2}
+.letter{width:100%;max-width:470px;max-height:75vh;overflow:auto;padding:27px;border:1px solid #c7a4db66;border-radius:18px;background:linear-gradient(145deg,#30263b,#191522);text-align:left}
+.letter h2{text-align:center}.letter p{margin:18px 0;text-align:left}
+.heart{font-size:45px;color:#dcb4e8;margin:25px;animation:beat 1.5s infinite}@keyframes beat{50%{transform:scale(1.2)}}
+#counter{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:3px;color:#82748e;pointer-events:none}
+.progress{position:fixed;top:0;left:0;height:3px;background:#d8aef1;transition:.5s;z-index:10;width:0%}
+#toast{position:fixed;bottom:55px;left:50%;transform:translateX(-50%);background:#443451;color:#fff;padding:12px 20px;border-radius:30px;font-size:11px;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;z-index:110}
+#toast.show{opacity:1}#musicControl{position:fixed;top:17px;right:17px;z-index:100;width:42px;height:42px;border-radius:50%;padding:0;margin:0;background:#30243d;border:1px solid #bda0d5;font-size:17px}
+@media(max-width:380px){.grid{gap:6px}.card{padding:15px 3px}}
+</style></head><body>
+<div id="sky"></div><div id="stars"></div><div class="progress" id="progress"></div><div id="toast"></div>
+<audio id="bgMusic" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+<button id="musicControl" onclick="toggleMusic()">♫</button>
+
+<section class="scene active" id="s1"><div class="tag">SEBUAH HAL KECIL</div><div class="big">✦</div><h1 class="glow">Hai, Kamu.</h1><p>Ada sesuatu yang sudah disiapkan.<br>Tidak banyak, tapi semoga cukup membuatmu tersenyum.</p><button onclick="startJourney()">Aku penasaran, buka yuk →</button><button onclick="toast('Sepertinya ada sesuatu yang menunggumu di sini ♡')" style="border:none;color:#a78dbb">Jangan buru-buru ♡</button></section>
+
+<section class="scene" id="s2"><div class="tag">SEBELUM KITA MULAI</div><h2>Bisakah kamu<br>menyalakan malam ini?</h2><p>Sentuh bintang-bintang sampai semuanya bersinar.</p><div class="grid" id="starGrid"><div class="card" onclick="lightStar(this)"><span>☆</span><small>Bintang 1</small></div><div class="card" onclick="lightStar(this)"><span>☆</span><small>Bintang 2</small></div><div class="card" onclick="lightStar(this)"><span>☆</span><small>Bintang 3</small></div></div><p id="starCount">0 dari 3 bintang menyala.</p><button id="starNext" class="hidden" onclick="go(3)">Malamnya sudah terang →</button></section>
+
+<section class="scene" id="s3"><div class="tag">ADA TIGA PESAN KECIL</div><h2>Pilih satu amplop.</h2><p>Mana pun pilihanmu, ada sesuatu yang ingin disampaikan.</p><div class="grid"><div class="card" onclick="envelope(0)"><span>💌</span><small>Pesan pertama</small></div><div class="card" onclick="envelope(1)"><span>✉️</span><small>Pesan kedua</small></div><div class="card" onclick="envelope(2)"><span>💟</span><small>Pesan ketiga</small></div></div><div class="panel hidden" id="envelopeResult" style="margin-top:22px"><div class="big" style="font-size:35px">♡</div><h3 id="envTitle"></h3><p id="envText"></p><button onclick="go(4)">Lanjutkan perjalanan →</button></div></section>
+
+<section class="scene" id="s4"><div class="tag">TIGA HARAPAN</div><h2>Ada tiga hal baik<br>yang ingin kita kumpulkan.</h2><p>Sentuh setiap bunga untuk menemukan satu doa.</p><div class="grid" id="wishGrid"><div class="card" onclick="wish(this,0)"><span>🌷</span><small>Harapan 1</small></div><div class="card" onclick="wish(this,1)"><span>🌸</span><small>Harapan 2</small></div><div class="card" onclick="wish(this,2)"><span>🌼</span><small>Harapan 3</small></div></div><div class="panel hidden" id="wishResult" style="margin-top:20px"><p id="wishText"></p></div><button id="wishNext" class="hidden" onclick="go(5)">Semua harapan terkumpul →</button></section>
+
+<section class="scene" id="s5"><div class="tag">SEDIKIT CAHAYA</div><h2>Untuk hari istimewa.</h2><p>Nyalakan semua lampu kecil ini.</p><div class="bulbs"><div class="bulb" onclick="bulb(this)"></div><div class="bulb" onclick="bulb(this)"></div><div class="bulb" onclick="bulb(this)"></div><div class="bulb" onclick="bulb(this)"></div><div class="bulb" onclick="bulb(this)"></div></div><p id="bulbCount">Belum ada lampu yang menyala.</p><button id="bulbNext" class="hidden" onclick="go(6)">Cantik sekali, lanjut →</button></section>
+
+<section class="scene" id="s6"><div class="tag">SEBUAH KEJUTAN KECIL</div><h2>Ada sesuatu untukmu.</h2><p>Pilih satu kado dan lihat apa yang ada di dalamnya.</p><div class="grid"><div class="card" onclick="gift(0,this)"><span>🎁</span><small>Kado A</small></div><div class="card" onclick="gift(1,this)"><span>🎀</span><small>Kado B</small></div><div class="card" onclick="gift(2,this)"><span>💝</span><small>Kado C</small></div></div><div class="panel hidden" id="giftResult" style="margin-top:20px"><div class="big" style="font-size:42px">✨</div><h3 id="giftTitle"></h3><p id="giftText"></p><button onclick="go(7)">Ada satu kejutan lagi →</button></div></section>
+
+<section class="scene" id="s7"><div class="tag">MOMEN ISTIMEWA</div><h2>Waktunya membuat harapan.</h2><div class="big" id="cake">🎂</div><p id="cakeText">Sebelum melanjutkan,<br>buat satu harapan dalam hati.</p><button id="cakeBtn" onclick="cake()">Aku sudah punya harapan ♡</button></section>
+<section class="scene" id="s8"><div class="tag">SATU HARAPAN TERAKHIR</div><h2>Tiup lilinnya!</h2><div class="big" id="candle">🕯️</div><p id="candleText">Semoga harapan baikmu menemukan jalannya.</p><button id="candleBtn" onclick="blow()">Tiup lilin ♡</button></section>
+<section class="scene" id="s9"><div class="tag">SEBUAH SURAT KECIL</div><div class="letter"><h2 class="glow">Selamat Ulang Tahun ♡</h2><div class="line"></div><p id="typing"></p><div id="letterNext" class="hidden" style="text-align:center"><button onclick="go(10)">Ada satu hal lagi...</button></div></div></section>
+<section class="scene" id="s10"><div class="tag">SEBELUM KITA SELESAI</div><h2 class="glow">Terima kasih,<br>sudah sampai di sini.</h2><div class="heart">♡</div><p>Semoga hari ini menjadi salah satu<br>kenangan kecil yang menyenangkan.</p><h3 style="margin-top:30px;font-style:italic;color:#dfc1ed">Semoga hidup selalu baik kepadamu.</h3><button onclick="go(11)">Buka pesan rahasia ♡</button></section>
+<section class="scene" id="s11"><div class="tag">SEBUAH PESAN TERAKHIR</div><div class="big">🌙</div><h2>Dan satu hal...</h2><p>Di antara banyak hal yang mungkin berubah,<br>semoga kamu tidak kehilangan alasan<br>untuk terus tersenyum.</p><div class="line"></div><h3 class="glow" style="font-style:italic">Kamu layak mendapatkan hal-hal baik.</h3><button onclick="restart()">Kembali ke awal ↻</button></section>
+<div id="counter">01 / 11</div>
+
+<script>
+const music=document.getElementById('bgMusic');let playing=false;
+function toggleMusic(){if(playing){music.pause();playing=false;document.getElementById('musicControl').innerText='♫';}else{music.play().then(()=>{playing=true;document.getElementById('musicControl').innerText='Ⅱ';}).catch(()=>toast('Periksa file music.mp3 terlebih dahulu.'));}}
+function startJourney(){music.volume=0.35;music.play().then(()=>{playing=true;document.getElementById('musicControl').innerText='Ⅱ';}).catch(()=>toast('Musik belum tersedia. Kamu tetap bisa melanjutkan.'));go(2);}
+for(let i=0;i<100;i++){let s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';document.getElementById('stars').appendChild(s);}
+function go(n){document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.getElementById('counter').innerText=String(n).padStart(2,'0')+' / 11';document.getElementById('progress').style.width=(n/11*100)+'%';if(n===9)startLetter();}
+function toast(msg){let t=document.getElementById('toast');t.innerText=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
+let starsLit=0;function lightStar(el){if(el.dataset.done)return;el.dataset.done='1';el.querySelector('span').innerText='⭐';starsLit++;document.getElementById('starCount').innerText=starsLit+' dari 3 bintang menyala.';if(starsLit===3){document.getElementById('starNext').classList.remove('hidden');toast('Lihat, malamnya mulai bercahaya! ✨');}}
+let envMessages=[['Tentang kebahagiaan','Semoga kamu selalu menemukan alasan untuk tersenyum, bahkan dari hal-hal sederhana.'],['Tentang perjalanan','Semoga setiap langkah yang kamu ambil membawa kamu lebih dekat kepada hal-hal yang baik.'],['Tentang doa','Semoga ada banyak doa baik yang diam-diam Allah kabulkan untukmu.']];
+function envelope(i){document.getElementById('envTitle').innerText=envMessages[i][0];document.getElementById('envText').innerText=envMessages[i][1];document.getElementById('envelopeResult').classList.remove('hidden');}
+let wishes=['Semoga selalu diberi kesehatan dan umur yang penuh keberkahan.','Semoga setiap urusan dimudahkan dan setiap usaha membuahkan kebaikan.','Semoga hati selalu tenang dan dikelilingi orang-orang yang tulus.'];let wishDone=0;
+function wish(el,i){if(el.dataset.done)return;el.dataset.done='1';el.style.opacity='.45';document.getElementById('wishText').innerText=wishes[i];document.getElementById('wishResult').classList.remove('hidden');wishDone++;if(wishDone===3){document.getElementById('wishNext').classList.remove('hidden');toast('Tiga doa baik sudah terkumpul ♡');}}
+let bulbsOn=0;function bulb(el){if(el.classList.contains('on'))return;el.classList.add('on');bulbsOn++;document.getElementById('bulbCount').innerText=bulbsOn+' dari 5 lampu sudah menyala.';if(bulbsOn===5)document.getElementById('bulbNext').classList.remove('hidden');}
+let giftMessages=[['Kado kebahagiaan','Semoga lebih banyak tawa hadir dalam hari-harimu.'],['Kado ketenangan','Semoga hatimu selalu punya tempat untuk beristirahat dari lelahnya dunia.'],['Kado keberuntungan','Semoga banyak kesempatan baik datang di waktu yang tepat.']];let giftOpened=false;
+function gift(i,el){if(giftOpened)return;giftOpened=true;el.querySelector('span').innerText='✨';document.getElementById('giftTitle').innerText=giftMessages[i][0];document.getElementById('giftText').innerText=giftMessages[i][1];document.getElementById('giftResult').classList.remove('hidden');}
+function cake(){document.getElementById('cake').innerText='🎂✨';document.getElementById('cakeText').innerText='Simpan harapan itu baik-baik. Semoga suatu hari menjadi nyata.';document.getElementById('cakeBtn').innerText='Lanjut ke lilin →';document.getElementById('cakeBtn').onclick=()=>go(8);}
+function blow(){document.getElementById('candle').innerText='🌬️';document.getElementById('candleText').innerText='Lilin boleh padam, tetapi semoga harapanmu tetap menyala.';document.getElementById('candleBtn').innerText='Buka suratmu ♡';document.getElementById('candleBtn').onclick=()=>go(9);}
+const letter=`Untuk kamu,
+
+Selamat bertambah usia.
+
+Hari ini adalah satu lagi kesempatan untuk merayakan perjalanan hidupmu. Perjalanan yang mungkin tidak selalu mudah, tetapi telah membawamu sampai pada titik ini.
+
+Semoga di usia yang baru, ada lebih banyak kebahagiaan yang datang. Semoga hal-hal yang selama ini kamu perjuangkan menemukan hasil terbaiknya.
+
+Jangan terlalu keras kepada dirimu sendiri. Tidak semua hal harus selesai hari ini. Tidak semua impian harus tercapai dalam waktu yang bersamaan.
+
+Nikmati setiap prosesnya. Tetaplah tumbuh, belajar, dan menjadi pribadi yang lebih baik tanpa harus membandingkan perjalananmu dengan siapa pun.
+
+Semoga Allah senantiasa menjaga langkahmu, memberikan kesehatan, melapangkan rezekimu, mengabulkan doa-doa baikmu, dan mempertemukanmu dengan banyak hal yang membawa kebaikan.
+
+Kalau suatu hari nanti kamu membaca pesan ini lagi, semoga kamu bisa tersenyum dan mengingat bahwa pernah ada sebuah hari yang didedikasikan untuk merayakan keberadaanmu.
+
+Sekali lagi, selamat ulang tahun.
+
+Semoga dunia memperlakukanmu dengan baik.`;
+let typingStarted=false;function startLetter(){if(typingStarted)return;typingStarted=true;let i=0;let out=document.getElementById('typing');function type(){if(i<letter.length){out.textContent+=letter.charAt(i++);setTimeout(type,22);}else{document.getElementById('letterNext').classList.remove('hidden');}}type();}
+function restart(){starsLit=0;wishDone=0;bulbsOn=0;giftOpened=false;typingStarted=false;
+document.querySelectorAll('#starGrid .card').forEach(el=>{delete el.dataset.done;el.querySelector('span').innerText='☆';el.style.borderColor='';});
+document.getElementById('starCount').innerText='0 dari 3 bintang menyala.';document.getElementById('starNext').classList.add('hidden');
+document.getElementById('envelopeResult').classList.add('hidden');document.getElementById('wishResult').classList.add('hidden');document.getElementById('wishNext').classList.add('hidden');
+document.querySelectorAll('#wishGrid .card').forEach(el=>{delete el.dataset.done;el.style.opacity='1';});
+document.querySelectorAll('.bulb').forEach(el=>el.classList.remove('on'));document.getElementById('bulbCount').innerText='Belum ada lampu yang menyala.';document.getElementById('bulbNext').classList.add('hidden');
+document.getElementById('giftResult').classList.add('hidden');document.querySelectorAll('#s6 .card span').forEach((el,i)=>{el.innerText=['🎁','🎀','💝'][i];});
+document.getElementById('cake').innerText='🎂';document.getElementById('cakeText').innerHTML='Sebelum melanjutkan,<br>buat satu harapan dalam hati.';document.getElementById('cakeBtn').innerText='Aku sudah punya harapan ♡';document.getElementById('cakeBtn').onclick=cake;
+document.getElementById('candle').innerText='🕯️';document.getElementById('candleText').innerText='Semoga harapan baikmu menemukan jalannya.';document.getElementById('candleBtn').innerText='Tiup lilin ♡';document.getElementById('candleBtn').onclick=blow;
+document.getElementById('typing').textContent='';document.getElementById('letterNext').classList.add('hidden');go(1);}
+</script></body></html>
